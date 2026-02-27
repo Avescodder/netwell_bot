@@ -1,48 +1,46 @@
 # Netwell Info Bot
 
-Telegram-бот для компании Netwell - интерактивный путеводитель по компании и её портфелю решений.
+A Telegram bot for Netwell — an interactive guide to the company and its solution portfolio.
 
-## Описание
+## Description
 
-Бот предоставляет сотрудникам и партнерам информацию о:
+The bot provides employees and partners with information on:
 
-- Продуктовом портфеле компании
-- Вендорах и их решениях
-- Технической поддержке по различным направлениям
-- Маркетинговых возможностях
-- Контактах ответственных менеджеров
+- The company's product portfolio
+- Vendors and their solutions
+- Technical support across various areas
+- Marketing opportunities
+- Responsible managers and their contacts
 
-Включает встроенную админ-панель для управления пользователями, статистикой и контентом.
+Includes a built-in admin panel for managing users, statistics, and content.
 
-## Требования
+## Requirements
 
 - Python 3.8+
 - SQLite
 - Telegram Bot Token
 
-## Установка
-
+## Installation
 ```bash
-# Клонировать репозиторий или распаковать архив
+# Clone the repository or extract the archive
 cd netwell_bot
 
-# Создать виртуальное окружение
+# Create a virtual environment
 python -m venv venv
 
-# Активировать виртуальное окружение
+# Activate the virtual environment
 # Windows:
 venv\Scripts\activate
 # Linux/Mac:
 source venv/bin/activate
 
-# Установить зависимости
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-## Настройка
+## Configuration
 
-Создайте файл `.env` в корневой папке проекта со следующими параметрами:
-
+Create a `.env` file in the project root with the following parameters:
 ```env
 BOT_TOKEN=1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
 DB_URL=sqlite:///YOUR_NAME.db
@@ -53,20 +51,19 @@ LOGOS_URL=https://drive.google.com/drive/folders/YOUR_FOLDER_ID
 PRODUCT_PORTFOLIO_URL=https://drive.google.com/file/d/YOUR_FILE_ID 
 ```
 
-### Описание параметров
+### Parameter Reference
 
-| Параметр | Описание | Как получить |
-|----------|----------|--------------|
-| `BOT_TOKEN` | Токен вашего Telegram-бота | Создайте бота через @BotFather и скопируйте токен |
-| `DB_URL` | Путь к базе данных SQLite | Оставьте значение по умолчанию или укажите свой путь |
-| `ADMIN_IDS` | ID администраторов через запятую | Напишите боту @userinfobot, чтобы узнать свой ID |
-| `TABLE_DIRECTIONS_SHEET_ID` | Ссылка на Google таблицу с направлениями | Создайте таблицу и вставьте ТОЛКО SHEET_ID |
-| `TABLE_VENDORS_SHEET_ID` | Ссылка на Google таблицу с вендорами | Создайте таблицу и вставьте ТОЛЬКО SHEET_ID |
-| `LOGOS_URL` | Ссылка на папку с логотипами | Загрузите логотипы на Google Drive и вставьте ссылку |
-| `PRODUCT_PORTFOLIO_URL` | Ссылка на PDF с продуктовым портфелем | Загрузите PDF на Google Drive и вставьте ссылку |
+| Parameter | Description | How to obtain |
+|---|---|---|
+| `BOT_TOKEN` | Your Telegram bot token | Create a bot via @BotFather and copy the token |
+| `DB_URL` | Path to the SQLite database | Keep the default or specify a custom path |
+| `ADMIN_IDS` | Comma-separated administrator IDs | Message @userinfobot to find your Telegram ID |
+| `TABLE_DIRECTIONS_SHEET_ID` | Google Sheet ID for directions | Create a spreadsheet and insert the Sheet ID only |
+| `TABLE_VENDORS_SHEET_ID` | Google Sheet ID for vendors | Create a spreadsheet and insert the Sheet ID only |
+| `LOGOS_URL` | Link to the logos folder | Upload logos to Google Drive and paste the link |
+| `PRODUCT_PORTFOLIO_URL` | Link to the product portfolio PDF | Upload the PDF to Google Drive and paste the link |
 
-### Пример заполнения
-
+### Example Configuration
 ```env
 BOT_TOKEN=56789012:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw
 DB_URL=sqlite:///netwell_bot.db
@@ -77,27 +74,24 @@ LOGOS_URL=https://drive.google.com/drive/folders/1BxYz2CwDvEu3FgGh4HiIj5JkKl6LmM
 PRODUCT_PORTFOLIO_URL=https://drive.google.com/file/d/1NoOpPqQrRsStTuUvVwWxXyYzZaAbBcCd
 ```
 
-## Запуск
-
+## Running
 ```bash
-
-docker-compose up -d --build # or sometimes on macOS ->  docker compose up -d --build                              
-
+docker-compose up -d --build # on some macOS versions: docker compose up -d --build
 ```
 
-## База данных
+## Database
 
-Бот автоматически создает SQLite базу с тремя таблицами:
+The bot automatically creates a SQLite database with the following tables:
 
-- `users` - данные пользователей и анкеты
-- `vendors` - карточки компаний-вендоров для поиска по названиям 
-- `vendors_directions` - карточки компаний для поиска по направлениям 
-- `user_logs` - логи действий пользователей
+- `users` — user data and profiles
+- `vendors` — vendor company cards for name-based search
+- `vendors_directions` — vendor company cards for direction-based search
+- `user_logs` — user action logs
 
-## Поддержка
+## Support
 
-По вопросам работы бота обращайтесь к morozovvsevolod24@gmail.com.
+For questions regarding the bot, contact morozovvsevolod24@gmail.com.
 
-## Лицензия
+## License
 
-Proprietary - для внутреннего использования компанией Netwell.
+Proprietary — for internal use by Netwell only.
